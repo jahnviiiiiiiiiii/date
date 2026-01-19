@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Date Invite</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+
+    h1 {
+      font-size: 22px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ff4d6d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Will you go out on a date with me tomorrow? 🥺❤️</h1>
+    <button id="yes" onclick="yesClick()">Yes</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    let noCount = 0;
+    const noTexts = [
+      "No",
+      "Are you sure? 😏",
+      "Really sure? 😳",
+      "Think again 🥺",
+      "You mean YES 😌"
+    ];
+
+    function yesClick() {
+      document.getElementById("result").innerText =
+        "Yayyy 🥰 It’s a date 💕";
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const yesBtn = document.getElementById("yes");
+      noCount++;
+
+      // change text
+      noBtn.innerText = noTexts[Math.min(noCount, noTexts.length - 1)];
+
+      // swap positions
+      const noRect = noBtn.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+
+      noBtn.style.position = "absolute";
+      yesBtn.style.position = "absolute";
+
+      noBtn.style.left = yesRect.left + "px";
+      noBtn.style.top = yesRect.top + "px";
+
+      yesBtn.style.left = noRect.left + "px";
+      yesBtn.style.top = noRect.top + "px";
+
+      // disappear after 5 tries
+      if (noCount >= 5) {
+        noBtn.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
